@@ -7,7 +7,7 @@
   var PROJECT_VIEWS = ['coffee', 'fivesense', 'gallery', 'mindthegap'];
 
   /* ---------- language ---------- */
-  function setLang(lang) {
+  function setLang(lang, remember) {
     root.lang = lang === 'en' ? 'en' : 'zh-Hant';
     var specs = document.querySelector('.ltc-specs');
     if (specs) {
@@ -16,7 +16,7 @@
     }
     document.querySelectorAll('.ltc-specs .b-zh').forEach(function (b) { b.setAttribute('aria-pressed', lang !== 'en'); });
     document.querySelectorAll('.ltc-specs .b-en').forEach(function (b) { b.setAttribute('aria-pressed', lang === 'en'); });
-    try { localStorage.setItem('ltc-lang', lang); } catch (e) {}
+    if (remember) { try { localStorage.setItem('ltc-lang-v2', lang); } catch (e) {} }
   }
 
   /* ---------- views ---------- */
@@ -56,8 +56,8 @@
   function setMap(open) { root.classList.toggle('map-open', open); }
 
   var actions = {
-    setZh: function () { setLang('zh'); },
-    setEn: function () { setLang('en'); },
+    setZh: function () { setLang('zh', true); },
+    setEn: function () { setLang('en', true); },
     goAbout: function () { goHomeAndScroll('about'); },
     goProjects: function () { goHomeAndScroll('projects'); },
     goDiscover: function () { goHomeAndScroll('discover'); },
@@ -71,7 +71,21 @@
     closeMap: function () { setMap(false); }
   };
 
+  /* ---------- projects dropdown on touch / narrow screens ---------- */
+  var tapMenu = window.matchMedia('(max-width: 720px), (hover: none)');
+  function closeMenus() {
+    document.querySelectorAll('.ltc-dd.is-open').forEach(function (d) { d.classList.remove('is-open'); });
+  }
+
   document.addEventListener('click', function (e) {
+    var dd = e.target.closest('.ltc-dd');
+    if (tapMenu.matches && dd && !e.target.closest('.ltc-dd-menu')) {
+      e.preventDefault();
+      e.stopPropagation();
+      dd.classList.toggle('is-open');
+      return;
+    }
+    closeMenus();
     var el = e.target.closest('[data-action]');
     if (!el) return;
     var fn = actions[el.getAttribute('data-action')];
@@ -88,7 +102,7 @@
 
   /* ---------- init ---------- */
   var saved = null;
-  try { saved = localStorage.getItem('ltc-lang'); } catch (e) {}
-  setLang(saved === 'en' ? 'en' : 'zh');
+  try { saved = localStorage.getItem('ltc-lang-v2'); } catch (e) {}
+  setLang(saved === 'zh' ? 'zh' : 'en');
   showView(currentView());
 })();

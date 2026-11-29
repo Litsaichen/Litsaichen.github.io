@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('ltc-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+<script>try{if(localStorage.getItem('ltc-lang-v2')==='zh')document.documentElement.lang='zh-Hant'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -184,6 +184,7 @@
       <div class="ltc-banner ltc-h230" style="position:relative; flex:1 1 480px; min-width:0; height:230px; background:#ffffff">
         <img loading="lazy" decoding="async" src="assets/coffee-mug-2.jpg" alt="Sketch Café" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 48%">
       </div>
+      <div class="ltc-tap-hint"><x-zh>點擊查看專案詳情 →</x-zh><x-en>Tap to view project details →</x-en></div>
     </div>
 
     <!-- 02 Five Sense Map -->
@@ -199,6 +200,7 @@
       <div class="ltc-banner ltc-h230" style="position:relative; flex:1 1 480px; min-width:0; height:230px; background:#ffffff">
         <img loading="lazy" decoding="async" src="assets/fsm-cover.jpg" alt="Five Sense Map" width="4800" height="3000" style="display:block; width:100%; height:100%; object-fit:cover">
       </div>
+      <div class="ltc-tap-hint"><x-zh>點擊查看專案詳情 →</x-zh><x-en>Tap to view project details →</x-en></div>
     </div>
 
     <!-- 03 Gallery Fieldwork -->
@@ -215,6 +217,7 @@
         <img loading="lazy" decoding="async" src="assets/gallery-cover.jpg" alt="Gallery Fieldwork" width="5235" height="3930" style="display:block; width:100%; height:100%; object-fit:cover">
       
       </div>
+      <div class="ltc-tap-hint"><x-zh>點擊查看專案詳情 →</x-zh><x-en>Tap to view project details →</x-en></div>
     </div>
 
     <!-- 04 Mind the Gap -->
@@ -230,6 +233,7 @@
       <div class="ltc-banner ltc-h230" style="position:relative; flex:1 1 480px; min-width:0; height:230px; background:#ffffff">
         <img loading="lazy" decoding="async" src="assets/mind-the-gap-cover.png" alt="Mind the Gap" width="1800" height="465" style="display:block; width:100%; height:100%; object-fit:cover">
       </div>
+      <div class="ltc-tap-hint"><x-zh>點擊查看專案詳情 →</x-zh><x-en>Tap to view project details →</x-en></div>
     </div>
     <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:1px solid var(--ink); padding-bottom:8px; margin:88px 0 24px">
       <span style="font-family: Helvetica, sans-serif; font-size: 15px; letter-spacing: 0.2em; color: #201c16"><x-zh>職涯探索地圖</x-zh><x-en>CAREER EXPLORATION MAP</x-en></span>
@@ -1033,7 +1037,7 @@
 
       <figure style="margin:0">
         <div style="border:1px solid var(--ink); background:var(--card); padding:10px">
-          <img loading="lazy" decoding="async" src="assets/gallery-opening-1617.jpg" alt="The exhibition at Ruofei Space" style="display:block; width:100%; height:auto">
+          <img loading="lazy" decoding="async" src="assets/gallery-opening-1617.jpg" alt="The exhibition at the gallery" style="display:block; width:100%; height:auto">
         </div>
         <x-zh><figcaption style="font-family: &quot;Helvetica Neue&quot;; font-size: 11px; color: var(--muted); margin-top: 10px">開幕當晚· 2025.11.21</figcaption></x-zh>
         <x-en><figcaption style="font-family: Helvetica, sans-serif; font-size: 11px; color: var(--muted); margin-top: 10px">ON OPENING DAY · 2025.11.21</figcaption></x-en>
@@ -1159,8 +1163,8 @@
           </x-en>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; align-items:start">
             <div style="background: var(--card); padding: 8px 8px 24px">
-              <img loading="lazy" decoding="async" src="assets/gallery-floorplan.jpg" alt="Floor plan of Ruofei Space" style="display:block; width:100%">
-              <x-zh><div style="font-family:var(--font-mono); font-size:10px; color:var(--muted); margin-top:8px">若非空間平面圖</div></x-zh>
+              <img loading="lazy" decoding="async" src="assets/gallery-floorplan.jpg" alt="Floor plan of the gallery" style="display:block; width:100%">
+              <x-zh><div style="font-family:var(--font-mono); font-size:10px; color:var(--muted); margin-top:8px">畫廊平面圖</div></x-zh>
               <x-en><div style="font-family: Helvetica, sans-serif; font-size: 10px; color: var(--muted); margin-top: 8px">FLOOR PLAN OF THE GALLERY</div></x-en>
             </div>
             <div style="background: var(--card); padding: 8px 8px 24px">
