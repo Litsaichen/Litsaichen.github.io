@@ -78,10 +78,27 @@ a:hover { color: var(--accent); }
 .ltc-specs.is-zh .b-zh, .ltc-specs.is-en .b-en { color: var(--paper); }
 .ltc-specs.is-zh .b-en:hover ~ svg .lens-en, .ltc-specs.is-en .b-zh:hover ~ svg .lens-zh { fill: var(--paper-2); }
 
+/* the About block carries a fixed width from the design tool; let it shrink on mid-size screens */
+.ltc-wfix { width: auto !important; }
+@media (max-width: 720px) { .ltc-wfix { max-width: 100% !important; } }
+
+/* ---------- project side nav: one line per section ---------- */
+.ltc-secnav { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 2px; }
+.ltc-secnav[hidden] { display: none; }
+.ltc-secnav-item { position: relative; display: flex; align-items: center; height: 22px; width: 64px; margin: 0; padding: 0; border: none; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ltc-secnav-line { display: block; width: 30px; height: 2px; background: var(--ink); transition: width .3s ease, background-color .3s ease; }
+.ltc-secnav-item.is-active .ltc-secnav-line { width: 44px; background: #9A9A9A; }
+.ltc-secnav-item:hover .ltc-secnav-line { width: 44px; }
+.ltc-secnav-label { position: absolute; left: 54px; top: 50%; transform: translate(-4px, -50%); padding: 4px 8px; background: var(--paper); font-family: Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.12em; white-space: nowrap; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.ltc-secnav-item:hover .ltc-secnav-label, .ltc-secnav-item:focus-visible .ltc-secnav-label { opacity: 1; transform: translate(0, -50%); }
+.ltc-secnav-item:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
+x-view section[data-label] { scroll-margin-top: 72px; }
+/* only where there is room left of the content column */
+@media (max-width: 1179px) { .ltc-secnav { display: none !important; } }
+
 /* ---------- mobile (≤ 720px) ---------- */
 @media (max-width: 720px) {
   .ltc-px { padding-left: 20px !important; padding-right: 20px !important; }
-  .ltc-wfix { width: auto !important; max-width: 100% !important; }
   .ltc-stack { grid-template-columns: minmax(0, 1fr) !important; row-gap: 8px !important; }
   .ltc-gapL { gap: 28px !important; }
   .ltc-pills { flex-wrap: wrap !important; }

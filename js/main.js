@@ -28,7 +28,59 @@
     document.querySelectorAll('x-view').forEach(function (v) {
       v.hidden = v.getAttribute('data-view') !== view;
     });
+    buildSecNav(view);
   }
+
+  /* ---------- project side nav (one line per section) ---------- */
+  var ZH_NAMES = { 'Context': '背景', 'My Role': '我的角色', 'Process': '過程', 'Outcome & Reflection': '成果與反思' };
+  var secNav = document.createElement('nav');
+  secNav.className = 'ltc-secnav';
+  secNav.setAttribute('aria-label', 'Sections');
+  document.body.appendChild(secNav);
+  var secList = [];
+
+  function buildSecNav(view) {
+    secNav.innerHTML = '';
+    secList = [];
+    if (view === 'home') { secNav.hidden = true; return; }
+    var box = document.querySelector('x-view[data-view="' + view + '"]');
+    box.querySelectorAll('section[data-label]').forEach(function (sec) {
+      var name = (sec.getAttribute('data-label').split('·')[1] || '').trim();
+      if (!name || name === 'Hero') return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ltc-secnav-item';
+      btn.setAttribute('aria-label', name);
+      btn.innerHTML = '<span class="ltc-secnav-line"></span><span class="ltc-secnav-label">' +
+        '<x-zh>' + (ZH_NAMES[name] || name) + '</x-zh><x-en>' + name.toUpperCase() + '</x-en></span>';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      secNav.appendChild(btn);
+      secList.push({ sec: sec, btn: btn });
+    });
+    secNav.hidden = secList.length === 0;
+    updateSecNav();
+  }
+  function updateSecNav() {
+    if (!secList.length) return;
+    var mark = window.innerHeight * 0.4, active = 0;
+    secList.forEach(function (s, i) { if (s.sec.getBoundingClientRect().top <= mark) active = i; });
+    /* at the very bottom, the last section counts as reached */
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = secList.length - 1;
+    secList.forEach(function (s, i) {
+      s.btn.classList.toggle('is-active', i === active);
+      if (i === active) s.btn.setAttribute('aria-current', 'true'); else s.btn.removeAttribute('aria-current');
+    });
+  }
+  var secTick = false;
+  window.addEventListener('scroll', function () {
+    if (secTick) return;
+    secTick = true;
+    requestAnimationFrame(function () { secTick = false; updateSecNav(); });
+  }, { passive: true });
+  window.addEventListener('resize', updateSecNav);
   function openView(view) {
     if (location.hash !== '#' + view) history.pushState(null, '', '#' + view);
     showView(view);
